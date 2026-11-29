@@ -44,6 +44,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01e
 .door .leaf .knob{position:absolute;right:9px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .door .leaf .lock{font-size:11px;opacity:.75;margin-top:2px}
 .door.open .leaf{transform:rotateY(-105deg)}
+.door .inner{background:radial-gradient(circle at 50% 45%,#fff3d6,var(--gold) 120%)}
+.door.seen .leaf::before{content:"♥ abierta";position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:9px;font-weight:600;letter-spacing:.06em;opacity:.85}
 .door.locked .leaf{filter:saturate(.55) brightness(.8)}
 .door.today .leaf{animation:pulse 1.6s ease-in-out infinite}
 .door.filled .leaf::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
@@ -164,7 +166,7 @@ function isLight(hex){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255
 function leafAttrs(d){
   var cls="leaf", st="";
   if(d.cover){cls+=" cover";st='background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.45)),url('+d.cover+') center/cover'}
-  else if(d.color){st='background:linear-gradient(160deg,'+d.color+',color-mix(in srgb,'+d.color+' 75%,black))';if(isLight(d.color))cls+=" dark"}
+  else if(d.color){st='background:'+d.color+';background:linear-gradient(160deg,'+d.color+',color-mix(in srgb,'+d.color+' 75%,black))';if(isLight(d.color))cls+=" dark"}
   return 'class="'+cls+'"'+(st?' style="'+st+'"':'');
 }
 function leafContent(d,n,lock){
@@ -243,11 +245,11 @@ function doorGrid(mode){
     var d=data.doors[i-1], cls="door";
     if(mode==="edit"){ if(isFilled(d)) cls+=" filled"; }
     else{
-      if(opened[i]) cls+=" open";
+      if(opened[i]) cls+=" seen";
       else if(!isUnlocked(i)) cls+=" locked";
       else if(i===today) cls+=" today";
     }
-    var inner = d.img ? '<img src="'+d.img+'" alt="">' : '<div class="ico">'+typeIco(d.type)+'</div>';
+    var inner = '<div class="ico">✨</div>';
     h+='<button class="'+cls+'" data-door="'+i+'" aria-label="Puerta '+i+'"><div class="inner">'+inner+'</div><div '+leafAttrs(d)+'>'+leafContent(d,i,mode!=="edit"&&!isUnlocked(i)&&!opened[i])+'</div></button>';
   }
   return h+'</div>';
@@ -309,11 +311,11 @@ function tryOpen(n,el){
     toast(today===0?"Esta puerta se abre el "+n+" de diciembre 🔒":"Paciencia… faltan "+(n-today)+" día"+(n-today===1?"":"s")+" 🔒");
     return;
   }
-  if(!opened[n]){
-    opened[n]=1;lsSet(openedKey,opened);el.classList.add("open");el.classList.remove("today");
-    confetti();
-    setTimeout(function(){showReveal(n)},750);
-  } else showReveal(n);
+  var first=!opened[n];
+  opened[n]=1;lsSet(openedKey,opened);
+  el.classList.add("open");el.classList.remove("today");
+  if(first) confetti();
+  setTimeout(function(){showReveal(n);setTimeout(function(){el.classList.remove("open");el.classList.add("seen")},400)},first?750:450);
 }
 
 /* ---------- vales ---------- */
