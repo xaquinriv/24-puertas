@@ -116,6 +116,7 @@ audio{width:100%;margin-top:8px}
 .ticket small{display:block;letter-spacing:.2em;font-size:11px;font-weight:600;opacity:.7}
 .ticket b{display:block;font-family:Fraunces,serif;font-size:22px;margin-top:6px;line-height:1.2;text-wrap:balance}
 .ticket{text-align:left;margin-top:20px;padding:20px 22px 18px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.reveal h2 .vfor{display:block;font-family:Inter,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
 .ticket .tk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .ticket .no{font-size:11px;font-weight:600;letter-spacing:.12em;opacity:.65;font-variant-numeric:tabular-nums}
 .ticket ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1.5px dashed rgba(43,26,20,.35);display:grid;gap:7px}
@@ -322,7 +323,7 @@ function tryOpen(n,el){
 var redeemKey="24p-redeemed-"+(IS_GIFT?(GIFT.id||"x"):"preview"), redeemed=lsGet(redeemKey,{});
 function ticketHTML(d,n){
   var used=redeemed[n], terms=(d.terms||[]).filter(Boolean);
-  return '<div class="ticket'+(used?' used':'')+'"><div class="tk-top"><small>VALE POR</small><span class="no">Nº '+String(n).padStart(3,"0")+'</span></div>'+
+  return '<div class="ticket'+(used?' used':'')+'"><div class="tk-top"><small>TU VALE</small><span class="no">Nº '+String(n).padStart(3,"0")+'</span></div>'+
     '<b>'+esc(d.title||"Un deseo")+'</b>'+
     (terms.length?'<ul>'+terms.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>':'')+
     (d.valid?'<div class="valid">Válido: '+esc(d.valid)+'</div>':'')+
@@ -341,8 +342,9 @@ function showReveal(n){
     if(d.audio) body+='<audio controls src="'+d.audio+'"></audio>';
     if(d.type==="song"&&d.url) body+=songEmbed(d.url);
   }
-  var title = d.type==="coupon" ? "Hoy tienes un vale 🎟️" : (d.title||"Puerta "+n);
-  openSheet('<div class="sheet-h"><span></span><button class="x" data-close>✕</button></div><div class="reveal"><div class="day">'+n+' de diciembre</div><h2>'+esc(title)+'</h2>'+body+'</div>');
+  var isV = d.type==="coupon";
+  var title = isV ? (d.title||"Un deseo") : (d.title||"Puerta "+n);
+  openSheet('<div class="sheet-h"><span></span><button class="x" data-close>✕</button></div><div class="reveal"><div class="day">'+n+' de diciembre</div><h2>'+(isV?'<span class="vfor">Vale para '+esc(data.valeFor||"mi gorda")+':</span> ':'')+esc(title)+'</h2>'+body+'</div>');
   var rb=$("#tk-redeem"); if(rb) rb.onclick=function(){ redeemed[n]=new Date().toLocaleDateString("es-ES"); lsSet(redeemKey,redeemed); showReveal(n); toast("¡Vale canjeado! 🎉"); };
 }
 function songEmbed(url){
