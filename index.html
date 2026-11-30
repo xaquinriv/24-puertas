@@ -139,6 +139,13 @@ audio{width:100%;margin-top:8px}
 .sim{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:10px 14px;border-radius:12px;font-size:13px;color:#f3d9cf;margin-bottom:16px}
 .sim input{flex:1;accent-color:var(--gold)}
 .foot{text-align:center;color:#c9a99c;font-size:13px;margin-top:26px}
+.cdown{text-align:center;margin:0 auto 22px;max-width:420px;background:rgba(255,248,239,.07);border:1px solid rgba(233,185,73,.35);border-radius:18px;padding:18px 14px}
+.cd-l{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#e8c9bd;font-weight:600}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+.cd-grid div{background:var(--card);color:var(--ink);border-radius:12px;padding:10px 4px}
+.cd-grid b{display:block;font-family:Fraunces,serif;font-size:clamp(26px,8vw,36px);line-height:1;font-variant-numeric:tabular-nums}
+.cd-grid span{display:block;font-size:11px;margin-top:4px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.cd-s{font-size:14px;color:var(--gold)}
 .countdown{text-align:center;margin:-8px 0 18px;color:var(--gold);font-weight:500;font-size:14px}
 
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
@@ -236,6 +243,7 @@ function render(){
   if(view==="edit") root.innerHTML=editHTML();
   else root.innerHTML=giftHTML();
   bind();
+  if(view!=="edit") startCountdown(); else clearInterval(cdTimer);
 }
 function topBar(){
   if(IS_GIFT) return '<div class="top"><div class="brand">🎄 <span><b>24</b> Puertas</span></div></div>';
@@ -285,7 +293,9 @@ function editHTML(){
 
 function giftHTML(){
   var today=currentDecDay(), cd="";
-  if(today===0){var days=daysUntilDec();cd='<p class="countdown">Faltan '+days+' día'+(days===1?'':'s')+' para la primera puerta ✨</p>'}
+  if(today===0){cd='<div class="cdown"><p class="cd-l">Tu calendario se abre en</p><div class="cd-grid">'+
+      [["d","días"],["h","horas"],["m","min"],["s","seg"]].map(function(x){return '<div><b id="cd-'+x[0]+'">–</b><span>'+x[1]+'</span></div>'}).join("")+
+      '</div><p class="cd-s">El 1 de diciembre se abre la primera puerta ✨</p></div>'}
   else if(today<=24){cd='<p class="countdown">Hoy se abre la puerta '+today+'</p>'}
   else cd='<p class="countdown">¡Feliz Navidad! 🎄</p>';
   var sim = IS_GIFT ? '' : '<div class="sim">Simular día <input type="range" min="0" max="25" id="sim" value="'+today+'"><b id="simv">'+(today===0?'Nov':today>24?'25':today)+'</b><button class="btn sm gold" id="b-reset">Cerrar todas</button></div>';
@@ -293,6 +303,18 @@ function giftHTML(){
    '<div class="hero"><p>'+(data.from?'De '+esc(data.from)+' ':'')+(data.to?'para <span class="to">'+esc(data.to)+'</span>':'')+'</p><h1>'+esc(data.title||"Nuestro diciembre")+'</h1></div>'+
    cd+doorGrid("gift")+
    '<p class="foot">Cada mañana de diciembre se abre una puerta nueva.</p></div>';
+}
+var cdTimer=null;
+function startCountdown(){
+  clearInterval(cdTimer); if(!$("#cd-d")) return;
+  var target=new Date(data.year||new Date().getFullYear(),11,1,0,0,0).getTime();
+  function tick(){
+    var ms=target-Date.now();
+    if(ms<=0){clearInterval(cdTimer);confetti();render();return}
+    var t=Math.floor(ms/1000), v={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60};
+    for(var k in v){var el=$("#cd-"+k);if(el)el.textContent=k==="d"?v[k]:String(v[k]).padStart(2,"0")}
+  }
+  tick(); cdTimer=setInterval(tick,1000);
 }
 function daysUntilDec(){var n=new Date(),t=new Date(data.year||n.getFullYear(),11,1);return Math.max(1,Math.ceil((t-n)/864e5))}
 
