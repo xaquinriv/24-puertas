@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><title>Nuestro diciembre 🎄</title><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style id="app-style">
+:root{
+  --bg:#2a0f14; --bg2:#3d1219; --card:#fff8ef; --ink:#2b1a14; --muted:#8a6f63;
+  --red:#c8323c; --red2:#a3232c; --gold:#e9b949; --green:#2f6b4f; --line:#ead9c6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:var(--card);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100%;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 120px;position:relative;z-index:1}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-family:Fraunces,serif;font-size:20px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand b{color:var(--gold)}
+.tabs{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px}
+.tabs button{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:#f3d9cf}
+.tabs button.on{background:var(--card);color:var(--ink)}
+.hero{text-align:center;margin:10px 0 22px}
+.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.1}
+.hero p{color:#e8c9bd;margin-top:8px}
+.hero .to{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(6,1fr)}}
+.door{aspect-ratio:3/4;perspective:700px;position:relative}
+.door .inner{position:absolute;inset:0;border-radius:12px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 2px var(--gold)}
+.door .inner img{width:100%;height:100%;object-fit:cover}
+.door .inner .ico{display:grid;place-items:center;height:100%;font-size:28px}
+.door .leaf{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,var(--red),var(--red2));box-shadow:inset 0 0 0 2px rgba(233,185,73,.7),0 6px 14px rgba(0,0,0,.35);transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden}
+.door .leaf .n{font-family:Fraunces,serif;font-size:clamp(22px,6vw,30px);color:var(--card)}
+.door .leaf{color:var(--card)}
+.door .leaf .emo{font-size:clamp(16px,4.5vw,22px);line-height:1;margin-top:2px}
+.door .leaf .lbl{font-size:10px;font-weight:600;max-width:90%;text-align:center;line-height:1.15;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.door .leaf.dark .n,.door .leaf.dark .lbl{color:var(--ink)}
+.door .leaf.cover .n,.door .leaf.cover .lbl{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.door .leaf .knob{position:absolute;right:9px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.door .leaf .lock{font-size:11px;opacity:.75;margin-top:2px}
+.door.open .leaf{transform:rotateY(-105deg)}
+.door .inner{background:radial-gradient(circle at 50% 45%,#fff3d6,var(--gold) 120%)}
+.door.seen .leaf::before{content:"♥ abierta";position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:9px;font-weight:600;letter-spacing:.06em;opacity:.85}
+.door.locked .leaf{filter:saturate(.55) brightness(.8)}
+.door.today .leaf{animation:pulse 1.6s ease-in-out infinite}
+.door.filled .leaf::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@keyframes pulse{50%{box-shadow:inset 0 0 0 2px var(--gold),0 0 0 4px rgba(233,185,73,.35),0 6px 14px rgba(0,0,0,.35)}}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* panels */
+.panel{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;margin-bottom:16px}
+.panel h3{font-size:18px;margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.field{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none}
+.field:focus{border-color:var(--red)}
+textarea.field{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:600;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.45}
+.progress{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.progress i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:#e8c9bd;margin-bottom:14px}
+
+/* modal */
+.scrim{position:fixed;inset:0;background:rgba(20,6,9,.72);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+@media(min-width:600px){.scrim{align-items:center}}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s}
+@media(min-width:600px){.sheet{border-radius:22px}}
+.scrim.show .sheet{transform:none}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet-h h2{font-size:24px}
+.x{width:36px;height:36px;border-radius:50%;background:#f1e4d6;font-size:18px}
+.types{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.types button{padding:10px 4px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:4px}
+.types button span{font-size:22px}
+.types button.on{background:#fde8e4;box-shadow:inset 0 0 0 2px var(--red)}
+.look{background:#f6ebde;border-radius:16px;padding:14px;margin:12px 0 4px;display:flex;gap:14px;align-items:flex-start}
+.look .mini{width:84px;flex:none}
+.look .opts{flex:1;min-width:0}
+.look label:first-child{margin-top:0}
+.sw{display:flex;flex-wrap:wrap;gap:7px}
+.sw button{width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.sw button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
+.emos{display:flex;flex-wrap:wrap;gap:4px}
+.emos button{width:32px;height:32px;border-radius:9px;font-size:18px}
+.emos button.on{background:#fff;box-shadow:inset 0 0 0 2px var(--red)}
+.linkbtn{font-size:13px;color:var(--red);font-weight:600;margin-top:8px;text-decoration:underline}
+.photo-pick{border:2px dashed var(--line);border-radius:14px;min-height:120px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;overflow:hidden;position:relative;cursor:pointer}
+.photo-pick img{width:100%;max-height:280px;object-fit:cover;display:block}
+.rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec .dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+audio{width:100%;margin-top:8px}
+.actions{display:flex;gap:10px;margin-top:18px}
+.actions .btn{flex:1}
+
+/* reveal */
+.reveal{text-align:center}
+.reveal .day{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
+.reveal h2{font-size:28px;margin:4px 0 12px}
+.reveal img{width:100%;border-radius:14px;margin-bottom:12px;max-height:46vh;object-fit:cover}
+.reveal .msg{font-size:17px;line-height:1.55;white-space:pre-wrap;font-family:Fraunces,serif;font-weight:500}
+.ticket{margin:8px auto 0;max-width:340px;background:linear-gradient(135deg,var(--gold),#f4d27d);border-radius:14px;padding:22px 18px;position:relative;color:var(--ink)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--card);transform:translateY(-50%)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket small{display:block;letter-spacing:.2em;font-size:11px;font-weight:600;opacity:.7}
+.ticket b{display:block;font-family:Fraunces,serif;font-size:22px;margin-top:6px;line-height:1.2;text-wrap:balance}
+.ticket{text-align:left;margin-top:20px;padding:20px 22px 18px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.reveal h2 .vfor{display:table;margin:2px auto 10px;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red);padding:8px 16px;border-radius:999px;box-shadow:0 4px 12px rgba(200,50,60,.35)}
+.sheet.is-vale{background:linear-gradient(180deg,#f6d77e 0,#fbe9b8 220px,var(--card) 420px)}
+.sheet.is-vale .reveal .day{color:var(--red2)}
+.sheet.is-vale .ticket{margin-top:6px;margin-bottom:6px;box-shadow:0 14px 30px rgba(120,60,0,.28);background:linear-gradient(135deg,#fff8e6,#fde9ad)}
+.vsep{margin:22px 0 12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ticket .tk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ticket .no{font-size:11px;font-weight:600;letter-spacing:.12em;opacity:.65;font-variant-numeric:tabular-nums}
+.ticket ul{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1.5px dashed rgba(43,26,20,.35);display:grid;gap:7px}
+.ticket li{font-size:14px;line-height:1.4;padding-left:20px;position:relative}
+.ticket li::before{content:"✦";position:absolute;left:0;top:0;font-size:12px;color:var(--red2)}
+.ticket .valid{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.75}
+.ticket .redeem{margin-top:14px;width:100%;padding:11px;border-radius:10px;background:var(--ink);color:var(--card);font-weight:600}
+.ticket .stamp{position:absolute;right:14px;bottom:16px;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);font-weight:800;letter-spacing:.14em;font-size:15px;padding:4px 10px;border-radius:8px;background:rgba(255,248,239,.6)}
+.ticket.used{filter:saturate(.6)}
+.ticket.used .redeem{display:none}
+.embed{width:100%;border:0;border-radius:12px;margin-top:10px}
+.songlink{display:inline-flex;margin-top:12px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--card);color:var(--ink);padding:12px 18px;border-radius:12px;font-weight:500;font-size:14px;opacity:0;transition:.3s;z-index:80;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sim{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);padding:10px 14px;border-radius:12px;font-size:13px;color:#f3d9cf;margin-bottom:16px}
+.sim input{flex:1;accent-color:var(--gold)}
+.foot{text-align:center;color:#c9a99c;font-size:13px;margin-top:26px}
+.cdown{text-align:center;margin:0 auto 22px;max-width:420px;background:rgba(255,248,239,.07);border:1px solid rgba(233,185,73,.35);border-radius:18px;padding:18px 14px}
+.cd-l{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#e8c9bd;font-weight:600}
+.cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+.cd-grid div{background:var(--card);color:var(--ink);border-radius:12px;padding:10px 4px}
+.cd-grid b{display:block;font-family:Fraunces,serif;font-size:clamp(26px,8vw,36px);line-height:1;font-variant-numeric:tabular-nums}
+.cd-grid span{display:block;font-size:11px;margin-top:4px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.cd-s{font-size:14px;color:var(--gold)}
+.countdown{text-align:center;margin:-8px 0 18px;color:var(--gold);font-weight:500;font-size:14px}
+
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.confetti{position:fixed;top:-10px;width:8px;height:12px;z-index:90;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body><canvas id="snow"></canvas><div id="root"></div><div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast"></div><script>window.__GIFT__={"from": "", "to": "", "title": "Nuestro diciembre", "year": 2026, "doors": [{"type": "photo", "title": "El día del campo", "text": "¿Te acuerdas de esta? Hacía un sol que no se aguantaba y la hierba pinchaba, pero a mí me daba igual todo. Te tenía agarrada como si alguien te fuera a llevar, y tú poniendo morritos a la cámara como siempre. En ese momento pensé que no necesitaba ir a ningún sitio especial para ser feliz: me bastaba con un campo seco y contigo al lado. Así empieza nuestro diciembre, como empezó todo: sencillo y contigo.", "img": "../fotos/door-1.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "En el estadio", "text": "De este partido no me acuerdo del resultado, pero de ti sí. Tú con la bufanda, lanzando besos a la cámara, y yo con mi cara de serio de siempre. La verdad es que estaba mirándote más a ti que al campo. Me encanta que compartamos hasta estas cosas, que cualquier plan contigo, aunque sea sentarnos en una grada con pipas, se convierta en un buen día.", "img": "../fotos/door-2.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Tu sonrisa de verdad", "text": "Esta es de esas fotos en las que no estabas posando, estabas riéndote de verdad. Y yo me quedé mirándote más a ti que al móvil. Recuerdo el calor, lo cansados que estábamos y lo a gusto que se estaba sin hacer nada. Pensé: \"qué suerte tengo de que esta sonrisa sea para mí\". Sigo pensándolo cada vez que la veo.", "img": "../fotos/door-3.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "La foto más borrosa", "text": "No se ve nada, lo sé. Pero esta foto tiene más vida que cualquier otra. Era de noche, había música, gente por todas partes y yo no podía parar de reírme. Me acuerdo de que pensé que no hacía falta que la foto saliera bien, porque el momento ya estaba saliendo perfecto. Contigo hasta el caos es bonito.", "img": "../fotos/door-4.jpg", "audio": "", "url": ""}, {"type": "coupon", "title": "Una comida fuera donde tú quieras", "text": "Aquí casi no se ve nada, pero se ve lo único que importa: tú pegada a mí. Me acuerdo de que no paraba de reírme porque te acercaste tanto a la cámara que solo salían tus morritos. En ese momento sentí una paz enorme, como cuando llegas a casa después de un día largo. Eso eres tú para mí: mi casa.", "img": "../fotos/door-5.jpg", "audio": "", "url": "", "terms": ["Tú eliges el sitio: sushi, burger, italiano o ese que siempre dices que quieres probar", "Pago yo, con postre incluido", "Puedes pedir sin mirar los precios", "Yo me encargo de reservar"], "valid": "Cualquier fin de semana de enero"}, {"type": "note", "title": "", "text": "", "img": "", "audio": "", "url": ""}, {"type": "photo", "title": "Verano contigo", "text": "Esta foto huele a verano. A piscina, a tardes largas y a no mirar la hora. Yo con cara de tonto feliz y tú haciéndote la interesante. Me acuerdo de que pensé que ojalá ese verano no se acabara nunca. Se acabó, pero lo bueno es que tú te quedaste. Y contigo cualquier mes puede ser verano.", "img": "../fotos/door-7.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Aunque te escondas", "text": "Te tapaste entera con la capucha porque no querías salir en la foto, y a mí me hizo tanta gracia que la hice igual. Es de mis favoritas precisamente por eso, porque eres tú en estado puro. Te escondas lo que te escondas, yo te reconocería en cualquier espejo del mundo.", "img": "../fotos/door-8.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Nuestro espejo", "text": "Las fotos en el espejo son nuestras, ya es tradición. En esta me acuerdo de que estábamos arreglándonos para salir y tú me abrazaste por detrás justo cuando iba a hacerla. Sentí ese cosquilleo que me sigues dando aunque ya no seamos nuevos. Me encanta que, después de todo este tiempo, me sigas pillando por sorpresa.", "img": "../fotos/door-9.jpg", "audio": "", "url": ""}, {"type": "coupon", "title": "Una sesión de masaje completa", "text": "Esta es de mis favoritas. El cielo se estaba poniendo de colores y tú te lanzaste sin avisar. Me acuerdo de que se me olvidó hasta que estaba haciendo la foto. En ese segundo sentí que todo estaba exactamente donde tenía que estar. Si pudiera guardar un momento en un bote, guardaría este.", "img": "../fotos/door-10.jpg", "audio": "", "url": "", "terms": ["45 minutos con velas, aceite y tu música", "Espalda, cuello, pies… lo que me pidas", "Sin prisa y sin mirar el reloj", "Se alarga 10 minutos si me lo pides con carita de pena"], "valid": "Cuando quieras, avisándome con una hora"}, {"type": "photo", "title": "Con tu gente", "text": "Yo de ninja con la mascarilla y vosotras con esos abrigos de peluche, preciosas. Me encanta verte así, feliz con tu gente, riéndote tranquila. Esa sonrisa de lado que pones en esta foto es de las que más me gustan. Gracias por dejarme formar parte de tu mundo y de tus planes.", "img": "../fotos/door-11.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Antes de salir", "text": "Mírame aquí con los brazos cruzados haciéndome el duro, cuando por dentro estaba pensando en lo guapa que ibas. Tú concentrada en que la foto saliera bien y yo concentrado en ti. Me acuerdo de esa noche y de lo orgulloso que me sentía de ir a tu lado. Todavía me pasa, cada vez.", "img": "../fotos/door-12.jpg", "audio": "", "url": ""}, {"type": "note", "title": "", "text": "", "img": "", "audio": "", "url": ""}, {"type": "photo", "title": "Noches que no se olvidan", "text": "No se ve casi nada, pero yo me acuerdo de todo. Del frío, de tu sudadera blanca, de que eran horas en las que deberíamos haber estado en casa y no queríamos irnos. Sentí que el tiempo contigo siempre se me queda corto. Por eso esta foto me gusta tanto: porque es de esas noches que no queríamos que acabaran.", "img": "../fotos/door-14.jpg", "audio": "", "url": ""}, {"type": "coupon", "title": "Un día entero en el que te digo que sí a todo", "text": "Detrás teníamos unas vistas preciosas, montañas, casas, todo. Y aun así, si me preguntas qué recuerdo de ese día, te digo que a ti. Me acuerdo de que pensé que me gustaría recorrer mil sitios así contigo, y que en todos te miraría a ti antes que al paisaje. Esta es mi promesa: vamos a ver muchos más.", "img": "../fotos/door-15.jpg", "audio": "", "url": "", "terms": ["Desde que te despiertas hasta que te vas a dormir", "Planes, comida, peli, tiendas: a todo te digo que sí", "Prohibido resoplar, poner caras o decir \"otro día\"", "Solo vale lo posible: dejar de quererte no entra"], "valid": "Un día a tu elección, avisándome con dos días"}, {"type": "photo", "title": "Para cuando me eches de menos", "text": "Esta no es de los dos, ya lo sé. Pero la dejo aquí para los días que estemos lejos y quieras acordarte de mí. Que sepas que cada vez que me miro al espejo pienso en lo mucho que me gusta que tú me mires. Y que todo lo que hago para estar mejor, también lo hago para estar a tu altura.", "img": "../fotos/door-16.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Tú y yo contra el mundo", "text": "Esta foto tiene algo que me encanta: parecemos un equipo. Vestidos de negro, de noche, tú con tus morritos y yo con mi pose de siempre. Me acuerdo de que me sentía invencible, como si contigo al lado nada pudiera salir mal. Y es que contigo es así. Somos el mejor equipo que conozco.", "img": "../fotos/door-17.jpg", "audio": "", "url": ""}, {"type": "note", "title": "", "text": "", "img": "", "audio": "", "url": ""}, {"type": "photo", "title": "El ascensor", "text": "Una foto en un ascensor, sin más, y sin embargo me encanta. Porque es de esos momentos normales que contigo dejan de serlo. Me acuerdo de que íbamos con los abrigos, muertos de frío, y yo pensando que hasta un viaje de tres pisos es bonito si es contigo. Gracias por convertir lo normal en especial.", "img": "../fotos/door-19.jpg", "audio": "", "url": ""}, {"type": "coupon", "title": "Una prenda de Zara a tu elección", "text": "Yo dándote un beso y tú poniendo esa cara, como si no te gustara. Pero yo sé que sí. Me acuerdo de que estábamos de paseo, sin ningún plan, y me dieron ganas de besarte en medio de la calle porque sí. Eso es lo que siento contigo todo el rato: ganas de quererte en voz alta, delante de quien sea.", "img": "../fotos/door-20.jpg", "audio": "", "url": "", "terms": ["Tú eliges la prenda y yo la pago", "Vamos juntos a la tienda o me mandas la foto y te la regalo", "Solo opino si me lo preguntas", "Se puede cambiar de talla tantas veces como haga falta"], "valid": "Hasta el 31 de enero"}, {"type": "photo", "title": "Nuestro sofá", "text": "Si tuviera que elegir un sitio en el mundo, elegiría este: el sofá, tu brazo encima de mí y tu sonrisa tranquila. No necesito planes caros ni viajes, me basta con esto. En esta foto me sentí en casa. Quedan tres días para Navidad y lo único que quiero es muchas más noches así contigo.", "img": "../fotos/door-21.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Guapos de verdad", "text": "Esta foto es de un día de los que nos arreglamos de verdad. Me acuerdo de verte con ese bolso rojo y pensar \"no me lo creo, que viene conmigo\". Te agarré fuerte para la foto porque quería que se notara que eras mía y yo tuyo. Estabas preciosa. Siempre lo estás, pero ese día me dejaste sin palabras.", "img": "../fotos/door-22.jpg", "audio": "", "url": ""}, {"type": "photo", "title": "Brindando por nosotros", "text": "Un brindis en una terraza, al sol, riéndonos de cualquier tontería. Me acuerdo de que pensé que la vida es esto: una caña, el sol en la cara y tú enfrente. Así que este brindis va por nosotros, por todos los ratos tontos que nos hacen felices y por los que nos quedan. Salud, amor.", "img": "../fotos/door-23.jpg", "audio": "", "url": ""}, {"type": "coupon", "title": "Un día entero solo para nosotros", "text": "Llegamos al último día. He guardado esta foto para hoy porque es la que mejor nos resume: yo haciendo el tonto y tú apoyada en mí, tranquila, como si fuera el sitio más seguro del mundo. Eso es lo que quiero ser siempre para ti. Gracias por este año, por cada foto y por cada momento que no salió en ninguna. Te quiero muchísimo. Feliz Navidad.", "img": "../fotos/door-24.jpg", "audio": "", "url": "", "terms": ["Sin móviles y sin planes con nadie más", "Desayuno, plan sorpresa y cena incluidos", "Tú decides cómo empieza y yo cómo acaba", "Este vale no caduca nunca"], "valid": "El día que tú elijas"}], "v": 3, "seedV": 3, "id": "regalo-2026"};</script><script id="app-script">
+(function(){
+"use strict";
+var GIFT = window.__GIFT__ || null;          // presente solo en el archivo exportado
+var IS_GIFT = !!GIFT;
+var TYPES = [
+  {k:"photo", ico:"📸", name:"Foto"},
+  {k:"note",  ico:"💌", name:"Nota"},
+  {k:"voice", ico:"🎙️", name:"Voz"},
+  {k:"song",  ico:"🎵", name:"Canción"},
+  {k:"coupon",ico:"🎟️", name:"Vale"}
+];
+var COLORS = ["#c8323c","#2f6b4f","#d9a43a","#23395b","#d46a8c","#6b3fa0","#8a5a3c","#2b2b2b","#f4ede4","#a8d5e2"];
+var EMOJIS = ["","🎄","⭐","❄️","🎁","❤️","🦌","⛄","🔔","🕯️","🍪","☕","🧦","🎅","💋","🥂","📸","🎶","🌙","🏠","✈️","🐶","🍕","💍"];
+function isLight(hex){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>170}
+function leafAttrs(d){
+  var cls="leaf", st="";
+  if(d.cover){cls+=" cover";st='background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.45)),url('+d.cover+') center/cover'}
+  else if(d.color){st='background:'+d.color+';background:linear-gradient(160deg,'+d.color+',color-mix(in srgb,'+d.color+' 75%,black))';if(isLight(d.color))cls+=" dark"}
+  return 'class="'+cls+'"'+(st?' style="'+st+'"':'');
+}
+function leafContent(d,n,lock){
+  return '<span class="n">'+n+'</span>'+(d.emoji?'<span class="emo">'+d.emoji+'</span>':'')+(d.label?'<span class="lbl">'+esc(d.label)+'</span>':'')+(lock?'<span class="lock">🔒</span>':'')+'<i class="knob"></i>';
+}
+var $ = function(s,el){return (el||document).querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("show")},2600)}
+
+/* ---------- almacenamiento (IndexedDB, con respaldo en memoria) ---------- */
+var memStore = {};
+function idb(){return new Promise(function(res,rej){try{var r=indexedDB.open("24puertas",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+function dbGet(k){return idb().then(function(db){return new Promise(function(res){var q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(memStore[k])}})}).catch(function(){return memStore[k]})}
+function dbSet(k,v){memStore[k]=v;return idb().then(function(db){return new Promise(function(res){var t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=res;t.onerror=res})}).catch(function(){})}
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+/* ---------- estado ---------- */
+function blankData(){var d=[];for(var i=1;i<=24;i++)d.push({type:"note",title:"",text:"",img:"",audio:"",url:""});return {from:"",to:"",title:"Nuestro diciembre",year:new Date().getFullYear(),doors:d}}
+var data = IS_GIFT ? GIFT : null;
+var view = IS_GIFT ? "gift" : "edit";
+var simDay = null;   // simulación del día en la vista previa
+var openedKey = IS_GIFT ? "24p-opened-"+(GIFT.id||"x") : "24p-preview-opened";
+var opened = lsGet(openedKey, {});
+
+/* ---------- servidor en tu Mac (misma Wi-Fi) ---------- */
+var server=false, saveT=null, saving=Promise.resolve();
+function loadServer(){
+  if(IS_GIFT||location.protocol==="file:") return Promise.resolve(null);
+  return fetch("/api/data",{cache:"no-store"}).then(function(r){
+    var ct=r.headers.get("content-type")||"";
+    if(!r.ok||ct.indexOf("json")<0) return null;
+    server=true; return r.json();
+  }).catch(function(){return null});
+}
+function pushServer(){
+  var body=JSON.stringify(data);
+  saving=saving.then(function(){
+    return fetch("/api/data",{method:"PUT",headers:{"Content-Type":"application/json"},body:body}).then(function(r){if(!r.ok)throw 0});
+  }).catch(function(){toast("No se pudo guardar. ¿Está encendido el Mac?")});
+  return saving;
+}
+function save(){
+  if(IS_GIFT) return;
+  dbSet("data", data);
+  if(server){clearTimeout(saveT);saveT=setTimeout(pushServer,600)}
+}
+
+/* ---------- fechas ---------- */
+function currentDecDay(){
+  if(simDay!=null) return simDay;
+  var now=new Date(), y=data.year||now.getFullYear();
+  if(now.getFullYear()>y) return 25;
+  if(now.getFullYear()<y || now.getMonth()<11) return 0;
+  return now.getDate();
+}
+function isUnlocked(n){return n<=currentDecDay()}
+
+/* ---------- render ---------- */
+function render(){
+  var root=$("#root");
+  if(view==="edit") root.innerHTML=editHTML();
+  else root.innerHTML=giftHTML();
+  bind();
+  if(view!=="edit") startCountdown(); else clearInterval(cdTimer);
+}
+function topBar(){
+  if(IS_GIFT) return '<div class="top"><div class="brand">🎄 <span><b>24</b> Puertas</span></div></div>';
+  return '<div class="top"><div class="brand">🎄 <span><b>24</b> Puertas</span></div><div class="tabs"><button data-view="edit" class="'+(view==="edit"?"on":"")+'">Preparar</button><button data-view="preview" class="'+(view==="preview"?"on":"")+'">Vista previa</button></div></div>';
+}
+function filledCount(){return data.doors.filter(isFilled).length}
+function isFilled(d){return !!(d.title||d.text||d.img||d.audio||d.url)}
+
+function doorGrid(mode){
+  var h='<div class="grid">', today=currentDecDay();
+  for(var i=1;i<=24;i++){
+    var d=data.doors[i-1], cls="door";
+    if(mode==="edit"){ if(isFilled(d)) cls+=" filled"; }
+    else{
+      if(opened[i]) cls+=" seen";
+      else if(!isUnlocked(i)) cls+=" locked";
+      else if(i===today) cls+=" today";
+    }
+    var inner = '<div class="ico">✨</div>';
+    h+='<button class="'+cls+'" data-door="'+i+'" aria-label="Puerta '+i+'"><div class="inner">'+inner+'</div><div '+leafAttrs(d)+'>'+leafContent(d,i,mode!=="edit"&&!isUnlocked(i)&&!opened[i])+'</div></button>';
+  }
+  return h+'</div>';
+}
+function typeIco(k){for(var i=0;i<TYPES.length;i++)if(TYPES[i].k===k)return TYPES[i].ico;return "🎁"}
+
+function editHTML(){
+  var c=filledCount();
+  return '<div class="wrap">'+topBar()+
+  '<div class="panel"><h3>Para quién es</h3>'+
+   '<div class="row"><div><label>De</label><input class="field" id="f-from" placeholder="Tu nombre" value="'+esc(data.from)+'"></div>'+
+   '<div><label>Para</label><input class="field" id="f-to" placeholder="Su nombre" value="'+esc(data.to)+'"></div></div>'+
+   '<label>Título del calendario</label><input class="field" id="f-title" value="'+esc(data.title)+'">'+
+  '</div>'+
+  '<div class="meta"><span>Puertas preparadas</span><span>'+c+' / 24</span></div>'+
+  '<div class="progress"><i style="width:'+(c/24*100)+'%"></i></div>'+
+  '<p class="hint" style="color:#e8c9bd;margin:8px 0 16px">Toca una puerta para añadir una foto, una nota, una nota de voz, vuestra canción o un vale. Puedes seguir rellenándolas hasta el último día.</p>'+
+  '<button class="btn gold" id="b-bulk" style="width:100%;margin-bottom:6px">📸 Subir las 24 fotos de golpe</button>'+
+  '<input type="file" accept="image/*" multiple id="bulk-file" hidden>'+
+  '<p class="hint" style="color:#c9a99c;margin:0 0 16px;text-align:center">Van en orden a las puertas 1 a 24. Las puertas 5, 10, 15 y 20 llevan además un vale, y la 24 uno especial.</p>'+
+  doorGrid("edit")+
+  '<div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">'+
+   '<button class="btn gold" id="b-export" style="flex:2">🎁 Crear regalo</button>'+
+   '<button class="btn ghost" id="b-preview" style="flex:1;color:#f3d9cf;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)">Ver como ella/él</button>'+
+  '</div>'+
+  '<p class="foot">'+(server?'Se guarda en tu Mac. Entra desde el móvil con la misma Wi-Fi.':'Todo se guarda en este dispositivo.')+'</p></div>';
+}
+
+function giftHTML(){
+  var today=currentDecDay(), cd="";
+  if(today===0){cd='<div class="cdown"><p class="cd-l">Tu calendario se abre en</p><div class="cd-grid">'+
+      [["d","días"],["h","horas"],["m","min"],["s","seg"]].map(function(x){return '<div><b id="cd-'+x[0]+'">–</b><span>'+x[1]+'</span></div>'}).join("")+
+      '</div><p class="cd-s">El 1 de diciembre se abre la primera puerta ✨</p></div>'}
+  else if(today<=24){cd='<p class="countdown">Hoy se abre la puerta '+today+'</p>'}
+  else cd='<p class="countdown">¡Feliz Navidad! 🎄</p>';
+  var sim = IS_GIFT ? '' : '<div class="sim">Simular día <input type="range" min="0" max="25" id="sim" value="'+today+'"><b id="simv">'+(today===0?'Nov':today>24?'25':today)+'</b><button class="btn sm gold" id="b-reset">Cerrar todas</button></div>';
+  return '<div class="wrap">'+topBar()+sim+
+   '<div class="hero"><p>'+(data.from?'De '+esc(data.from)+' ':'')+(data.to?'para <span class="to">'+esc(data.to)+'</span>':'')+'</p><h1>'+esc(data.title||"Nuestro diciembre")+'</h1></div>'+
+   cd+doorGrid("gift")+
+   '<p class="foot">Cada mañana de diciembre se abre una puerta nueva.</p></div>';
+}
+var cdTimer=null;
+function startCountdown(){
+  clearInterval(cdTimer); if(!$("#cd-d")) return;
+  var target=new Date(data.year||new Date().getFullYear(),11,1,0,0,0).getTime();
+  function tick(){
+    var ms=target-Date.now();
+    if(ms<=0){clearInterval(cdTimer);confetti();render();return}
+    var t=Math.floor(ms/1000), v={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60};
+    for(var k in v){var el=$("#cd-"+k);if(el)el.textContent=k==="d"?v[k]:String(v[k]).padStart(2,"0")}
+  }
+  tick(); cdTimer=setInterval(tick,1000);
+}
+function daysUntilDec(){var n=new Date(),t=new Date(data.year||n.getFullYear(),11,1);return Math.max(1,Math.ceil((t-n)/864e5))}
+
+/* ---------- eventos ---------- */
+function bind(){
+  document.querySelectorAll("[data-view]").forEach(function(b){b.onclick=function(){view=b.dataset.view;simDay=null;render()}});
+  var bp=$("#b-preview"); if(bp) bp.onclick=function(){view="preview";render();window.scrollTo(0,0)};
+  ["from","to","title"].forEach(function(k){var el=$("#f-"+k);if(el)el.oninput=function(){data[k]=el.value;save()}});
+  document.querySelectorAll("[data-door]").forEach(function(b){b.onclick=function(){var n=+b.dataset.door;view==="edit"?openEditor(n):tryOpen(n,b)}});
+  var s=$("#sim"); if(s) s.oninput=function(){simDay=+s.value;render()};
+  var r=$("#b-reset"); if(r) r.onclick=function(){opened={};lsSet(openedKey,opened);render()};
+  var ex=$("#b-export"); if(ex) ex.onclick=exportGift;
+  var bb=$("#b-bulk"); if(bb){ bb.onclick=function(){$("#bulk-file").click()}; $("#bulk-file").onchange=function(e){bulkPhotos([].slice.call(e.target.files))} }
+}
+
+function tryOpen(n,el){
+  var d=data.doors[n-1];
+  if(!isUnlocked(n)){
+    el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");
+    var today=currentDecDay();
+    toast(today===0?"Esta puerta se abre el "+n+" de diciembre 🔒":"Paciencia… faltan "+(n-today)+" día"+(n-today===1?"":"s")+" 🔒");
+    return;
+  }
+  var first=!opened[n];
+  opened[n]=1;lsSet(openedKey,opened);
+  el.classList.add("open");el.classList.remove("today");
+  if(first) confetti();
+  setTimeout(function(){showReveal(n);setTimeout(function(){el.classList.remove("open");el.classList.add("seen")},400)},first?750:450);
+}
+
+/* ---------- vales ---------- */
+var redeemKey="24p-redeemed-"+(IS_GIFT?(GIFT.id||"x"):"preview"), redeemed=lsGet(redeemKey,{});
+function ticketHTML(d,n){
+  var used=redeemed[n], terms=(d.terms||[]).filter(Boolean);
+  return '<div class="ticket'+(used?' used':'')+'"><div class="tk-top"><small>TU VALE</small><span class="no">Nº '+String(n).padStart(3,"0")+'</span></div>'+
+    '<b>'+esc(d.title||"Un deseo")+'</b>'+
+    (terms.length?'<ul>'+terms.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>':'')+
+    (d.valid?'<div class="valid">Válido: '+esc(d.valid)+'</div>':'')+
+    (used?'<span class="stamp">CANJEADO</span><div class="valid">Canjeado el '+esc(used)+'</div>':'<button class="redeem" id="tk-redeem">Canjear este vale</button>')+
+  '</div>';
+}
+
+/* ---------- revelado ---------- */
+function showReveal(n){
+  var d=data.doors[n-1], body="";
+  if(!isFilled(d)) body='<p class="msg">Esta puerta guarda un abrazo muy grande 🤍</p>';
+  else{
+    if(d.type==="coupon"){
+      body+=ticketHTML(d,n)+'<div class="vsep">Y además, una foto y una carta</div>';
+      if(d.img) body+='<img src="'+d.img+'" alt="">';
+      if(d.text) body+='<p class="msg">'+esc(d.text)+'</p>';
+    } else {
+      if(d.img) body+='<img src="'+d.img+'" alt="">';
+      if(d.text) body+='<p class="msg">'+esc(d.text)+'</p>';
+    }
+    if(d.audio) body+='<audio controls src="'+d.audio+'"></audio>';
+    if(d.type==="song"&&d.url) body+=songEmbed(d.url);
+  }
+  var isV = d.type==="coupon";
+  var title = isV ? (d.title||"Un deseo") : (d.title||"Puerta "+n);
+  openSheet('<div class="sheet-h"><span></span><button class="x" data-close>✕</button></div><div class="reveal"><div class="day">'+n+' de diciembre</div><h2>'+(isV?'<span class="vfor">🎟️ Vale para '+esc(data.valeFor||"mi gorda")+':</span> ':'')+esc(title)+'</h2>'+body+'</div>');
+  $("#sheet").classList.toggle("is-vale",isV);
+  var rb=$("#tk-redeem"); if(rb) rb.onclick=function(){ redeemed[n]=new Date().toLocaleDateString("es-ES"); lsSet(redeemKey,redeemed); showReveal(n); toast("¡Vale canjeado! 🎉"); };
+}
+function songEmbed(url){
+  var m, safe=esc(url);
+  if((m=url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/)))
+    return '<iframe class="embed" height="152" src="https://open.spotify.com/embed/'+m[1]+'/'+m[2]+'" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+  if((m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/)))
+    return '<iframe class="embed" style="aspect-ratio:16/9" src="https://www.youtube.com/embed/'+m[1]+'" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>';
+  if(/^https?:\/\//.test(url)) return '<a class="btn songlink" href="'+safe+'" target="_blank" rel="noopener">▶ Escuchar nuestra canción</a>';
+  return '';
+}
+
+/* ---------- editor de puerta ---------- */
+var draft=null, recorder=null, chunks=[];
+function openEditor(n){
+  draft=JSON.parse(JSON.stringify(data.doors[n-1])); draft.n=n;
+  renderEditor();
+}
+function renderEditor(){
+  var d=draft, t=d.type;
+  var typeBtns=TYPES.map(function(x){return '<button data-type="'+x.k+'" class="'+(t===x.k?"on":"")+'"><span>'+x.ico+'</span>'+x.name+'</button>'}).join("");
+  var titleLabel = t==="coupon"?"Vale por…":"Título (opcional)";
+  var titlePh = t==="coupon"?"Una cena donde tú elijas":t==="song"?"Nuestra canción":"Aquel viaje a…";
+  var h='<div class="sheet-h"><h2>Puerta '+d.n+'</h2><button class="x" data-close>✕</button></div>'+
+  '<p class="hint" style="margin-top:0">Se abrirá el '+d.n+' de diciembre</p>'+
+  '<div class="look"><div class="mini"><div class="door"><div class="inner"></div><div '+leafAttrs(d)+'>'+leafContent(d,d.n,false)+'</div></div></div><div class="opts">'+
+   '<label>Color de la puerta</label><div class="sw">'+COLORS.map(function(c){return '<button data-color="'+c+'" style="background:'+c+'" class="'+((d.color||COLORS[0])===c&&!d.cover?"on":"")+'" aria-label="Color"></button>'}).join("")+'</div>'+
+   '<label>Dibujo</label><div class="emos">'+EMOJIS.map(function(e){return '<button data-emoji="'+e+'" class="'+((d.emoji||"")===e?"on":"")+'">'+(e||'<span style="font-size:12px;color:var(--muted)">✕</span>')+'</button>'}).join("")+'</div>'+
+   '<label>Texto en la puerta</label><input class="field" id="e-label" maxlength="16" placeholder="Ábreme 💋" value="'+esc(d.label)+'">'+
+   '<button class="linkbtn" id="e-cover">'+(d.cover?'Quitar foto de portada':'Poner una foto de portada')+'</button><input type="file" accept="image/*" id="e-cfile" hidden>'+
+   '<br><button class="linkbtn" id="e-all">Aplicar este estilo a todas</button>'+
+  '</div></div>'+
+  '<label>Qué hay dentro</label>'+
+  '<div class="types">'+typeBtns+'</div>'+
+  '<label>'+titleLabel+'</label><input class="field" id="e-title" placeholder="'+titlePh+'" value="'+esc(d.title)+'">';
+  if(t==="coupon") h+='<label>Condiciones (una por línea)</label><textarea class="field" id="e-terms" placeholder="Tú eliges el sitio&#10;Pago yo">'+esc((d.terms||[]).join("\n"))+'</textarea><label>Válido</label><input class="field" id="e-valid" placeholder="Hasta el 31 de enero" value="'+esc(d.valid)+'">';
+  if(t==="song") h+='<label>Enlace de Spotify o YouTube</label><input class="field" id="e-url" placeholder="https://open.spotify.com/track/…" value="'+esc(d.url)+'">';
+  h+='<label>'+(t==="note"?"Tu nota":"Mensaje (opcional)")+'</label><textarea class="field" id="e-text" placeholder="Escribe algo bonito…">'+esc(d.text)+'</textarea>';
+  h+='<label>Foto '+(t==="photo"?"":"(opcional)")+'</label><div class="photo-pick" id="e-photo">'+(d.img?'<img src="'+d.img+'" alt="">':'<div>＋ Añadir foto</div>')+'</div><input type="file" accept="image/*" id="e-file" hidden>'+(d.img?'<button class="btn ghost sm" id="e-rmimg" style="margin-top:8px">Quitar foto</button>':'');
+  h+='<label>Nota de voz '+(t==="voice"?"":"(opcional)")+'</label><div class="rec" id="e-rec">'+recUI()+'</div>'+(d.audio?'<audio controls src="'+d.audio+'"></audio>':'');
+  h+='<div class="actions"><button class="btn ghost" id="e-clear">Vaciar</button><button class="btn" id="e-save">Guardar</button></div>';
+  openSheet(h);
+  var sh=$("#sheet");
+  sh.querySelectorAll("[data-type]").forEach(function(b){b.onclick=function(){syncDraft();draft.type=b.dataset.type;renderEditor()}});
+  sh.querySelectorAll("[data-color]").forEach(function(b){b.onclick=function(){syncDraft();draft.color=b.dataset.color;draft.cover="";renderEditor()}});
+  sh.querySelectorAll("[data-emoji]").forEach(function(b){b.onclick=function(){syncDraft();draft.emoji=b.dataset.emoji;renderEditor()}});
+  $("#e-label").oninput=function(e){draft.label=e.target.value;var l=sh.querySelector(".mini .leaf");l.outerHTML='<div '+leafAttrs(draft)+'>'+leafContent(draft,draft.n,false)+'</div>'};
+  $("#e-cover").onclick=function(){if(draft.cover){syncDraft();draft.cover="";renderEditor()}else $("#e-cfile").click()};
+  $("#e-cfile").onchange=function(e){var f=e.target.files[0];if(!f)return;syncDraft();compressImage(f,500).then(function(u){draft.cover=u;renderEditor()})};
+  $("#e-all").onclick=function(){syncDraft();data.doors.forEach(function(x){x.color=draft.color||"";x.emoji=draft.emoji||""});save();render();toast("Color y dibujo aplicados a las 24 puertas");};
+  $("#e-photo").onclick=function(){$("#e-file").click()};
+  $("#e-file").onchange=function(e){var f=e.target.files[0];if(!f)return;syncDraft();compressImage(f).then(function(u){draft.img=u;renderEditor()}).catch(function(){toast("No se pudo leer la imagen")})};
+  var rm=$("#e-rmimg");if(rm)rm.onclick=function(){syncDraft();draft.img="";renderEditor()};
+  bindRec();
+  $("#e-clear").onclick=function(){syncDraft();draft={type:draft.type,title:"",text:"",img:"",audio:"",url:"",n:draft.n,color:draft.color,emoji:draft.emoji,label:draft.label,cover:draft.cover};renderEditor()};
+  $("#e-save").onclick=function(){syncDraft();var n=draft.n;delete draft.n;data.doors[n-1]=draft;save();closeSheet();render();toast("Puerta "+n+" guardada ✓")};
+}
+function syncDraft(){var l=$("#e-label");if(l)draft.label=l.value;var tm=$("#e-terms"),vd=$("#e-valid");if(tm)draft.terms=tm.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(vd)draft.valid=vd.value;var a=$("#e-title"),b=$("#e-text"),c=$("#e-url");if(a)draft.title=a.value;if(b)draft.text=b.value;if(c)draft.url=c.value.trim()}
+function recUI(){
+  if(recorder&&recorder.state==="recording") return '<span class="dot"></span><span id="e-rtime">Grabando…</span><button class="btn sm" id="e-stop">Parar</button>';
+  return '<button class="btn sm gold" id="e-start">🎙️ Grabar</button><button class="btn sm ghost" id="e-upaudio">Subir audio</button><input type="file" accept="audio/*" id="e-afile" hidden>'+(draft.audio?'<button class="btn sm ghost" id="e-rmaudio">Quitar</button>':'');
+}
+function bindRec(){
+  var st=$("#e-start"), sp=$("#e-stop"), up=$("#e-upaudio"), rm=$("#e-rmaudio");
+  if(st) st.onclick=startRec;
+  if(sp) sp.onclick=function(){recorder.stop()};
+  if(up) up.onclick=function(){$("#e-afile").click()};
+  var af=$("#e-afile"); if(af) af.onchange=function(e){var f=e.target.files[0];if(!f)return;if(f.size>4e6){toast("El audio es muy grande (máx. 4 MB)");return}syncDraft();readURL(f).then(function(u){draft.audio=u;renderEditor()})};
+  if(rm) rm.onclick=function(){syncDraft();draft.audio="";renderEditor()};
+}
+function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast("Tu navegador no permite grabar. Sube un audio.");return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    syncDraft(); chunks=[];
+    var opts={}; try{ if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))opts={mimeType:"audio/webm;codecs=opus",audioBitsPerSecond:48000}; else if(MediaRecorder.isTypeSupported("audio/mp4"))opts={mimeType:"audio/mp4"} }catch(e){}
+    recorder=new MediaRecorder(stream,opts);
+    var t0=Date.now(), timer;
+    recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=function(){clearInterval(timer);stream.getTracks().forEach(function(t){t.stop()});readURL(new Blob(chunks,{type:recorder.mimeType||"audio/webm"})).then(function(u){draft.audio=u;recorder=null;renderEditor()})};
+    recorder.start();
+    $("#e-rec").innerHTML=recUI(); bindRec();
+    timer=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000),el=$("#e-rtime");if(el)el.textContent="Grabando… "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0");if(s>=90)recorder.stop()},250);
+  }).catch(function(){toast("Necesito permiso para usar el micrófono")});
+}
+function readURL(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=rej;r.readAsDataURL(blob)})}
+function compressImage(file,maxPx){
+  return readURL(file).then(function(src){return new Promise(function(res,rej){
+    var img=new Image();img.onload=function(){var max=maxPx||1000,w=img.width,h=img.height,s=Math.min(1,max/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8))};img.onerror=rej;img.src=src;
+  })});
+}
+
+/* ---------- hoja modal ---------- */
+function openSheet(html){var s=$("#sheet");s.classList.remove("is-vale");s.innerHTML=html;s.scrollTop=0;$("#scrim").classList.add("show");s.querySelectorAll("[data-close]").forEach(function(b){b.onclick=closeSheet})}
+function closeSheet(){if(recorder&&recorder.state==="recording"){recorder.onstop=null;recorder.stop();recorder=null}$("#scrim").classList.remove("show");$("#sheet").querySelectorAll("audio,iframe").forEach(function(a){a.pause?a.pause():a.remove()})}
+$("#scrim").addEventListener("click",function(e){if(e.target.id==="scrim")closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+
+/* ---------- 24 fotos de golpe + vales cada 5 días ---------- */
+var VALES = {"5": {"title": "Una comida fuera donde tú quieras", "valid": "Cualquier fin de semana de enero", "terms": ["Tú eliges el sitio: sushi, burger, italiano o ese que siempre dices que quieres probar", "Pago yo, con postre incluido", "Puedes pedir sin mirar los precios", "Yo me encargo de reservar"]}, "10": {"title": "Una sesión de masaje completa", "valid": "Cuando quieras, avisándome con una hora", "terms": ["45 minutos con velas, aceite y tu música", "Espalda, cuello, pies… lo que me pidas", "Sin prisa y sin mirar el reloj", "Se alarga 10 minutos si me lo pides con carita de pena"]}, "15": {"title": "Un día entero en el que te digo que sí a todo", "valid": "Un día a tu elección, avisándome con dos días", "terms": ["Desde que te despiertas hasta que te vas a dormir", "Planes, comida, peli, tiendas: a todo te digo que sí", "Prohibido resoplar, poner caras o decir \"otro día\"", "Solo vale lo posible: dejar de quererte no entra"]}, "20": {"title": "Una prenda de Zara a tu elección", "valid": "Hasta el 31 de enero", "terms": ["Tú eliges la prenda y yo la pago", "Vamos juntos a la tienda o me mandas la foto y te la regalo", "Solo opino si me lo preguntas", "Se puede cambiar de talla tantas veces como haga falta"]}, "24": {"title": "Un día entero solo para nosotros", "valid": "El día que tú elijas", "terms": ["Sin móviles y sin planes con nadie más", "Desayuno, plan sorpresa y cena incluidos", "Tú decides cómo empieza y yo cómo acaba", "Este vale no caduca nunca"]}};
+function bulkPhotos(files){
+  files=files.filter(function(f){return /^image\//.test(f.type)}).slice(0,24);
+  if(!files.length)return;
+  files.sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true})});
+  var done=0, bb=$("#b-bulk");
+  bb.disabled=true;
+  (function next(i){
+    if(i>=files.length){
+      save();render();
+      toast(files.length+" fotos puestas"+(files.length>=5?" y vales añadidos en las puertas 5, 10, 15, 20"+(files.length>=24?" y 24":"")+" 🎟️":""));
+      return;
+    }
+    bb.textContent="Preparando foto "+(i+1)+" de "+files.length+"…";
+    compressImage(files[i],900).then(function(u){
+      var n=i+1, d=data.doors[i];
+      d.img=u;
+      if(VALES[n]){ d.type="coupon"; d.title=VALES[n].title; d.terms=VALES[n].terms; d.valid=VALES[n].valid; }
+      else if(d.type==="note"&&!d.text&&!d.audio) d.type="photo";
+      next(i+1);
+    }).catch(function(){next(i+1)});
+  })(0);
+}
+
+/* ---------- exportar regalo ---------- */
+function exportGift(){
+  var c=filledCount();
+  if(!data.to){toast("Escribe para quién es el regalo");$("#f-to").focus();return}
+  if(c===0){toast("Rellena al menos una puerta");return}
+  var gift=JSON.parse(JSON.stringify(data)); gift.id=Date.now().toString(36);
+  toast("Preparando el regalo…");
+  function inl(src){ if(!src||src.indexOf("data:")===0) return Promise.resolve(src||""); return fetch(src).then(function(r){return r.blob()}).then(readURL); }
+  Promise.all(gift.doors.map(function(d){return Promise.all([inl(d.img),inl(d.cover)]).then(function(r){d.img=r[0];d.cover=r[1]})}))
+    .then(function(){buildGift(gift,c)}).catch(function(){toast("No pude preparar las fotos. Vuelve a intentarlo.")});
+}
+function buildGift(gift,c){
+  var json=JSON.stringify(gift).replace(/</g,"\\u003c");
+  var css=$("#app-style").textContent, js=$("#app-script").textContent;
+  var S="script";
+  var html='<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'+
+    '<title>'+esc(data.title||"Nuestro diciembre")+' 🎄</title>'+
+    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'+
+    '<style id="app-style">'+css+'</style></head><body><canvas id="snow"></canvas><div id="root"></div><div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast"></div>'+
+    '<'+S+'>window.__GIFT__='+json+';</'+S+'>'+
+    '<'+S+' id="app-script">'+js+'</'+S+'></body></html>';
+  var blob=new Blob([html],{type:"text/html"});
+  var name="calendario-para-"+(data.to||"ti").toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,"-")+".html";
+  var file; try{file=new File([blob],name,{type:"text/html"})}catch(e){}
+  var mb=(blob.size/1048576).toFixed(1);
+  openSheet('<div class="sheet-h"><h2>¡Regalo listo! 🎁</h2><button class="x" data-close>✕</button></div>'+
+    '<p class="hint" style="font-size:15px;color:var(--ink)">Tu calendario para <b>'+esc(data.to)+'</b> tiene '+c+' puertas preparadas ('+mb+' MB).</p>'+
+    '<p class="hint">Es un único archivo que se abre en cualquier móvil, sin instalar nada. Envíalo por WhatsApp o súbelo a un hosting gratuito (Netlify Drop, GitHub Pages…) para tener un enlace. Las puertas se desbloquean solas cada día de diciembre.</p>'+
+    '<p class="hint">Si añades más puertas después, vuelve a crear el regalo y envía el archivo nuevo.</p>'+
+    '<div class="actions" style="flex-direction:column">'+
+      (file&&navigator.canShare&&navigator.canShare({files:[file]})?'<button class="btn" id="x-share">📤 Compartir</button>':'')+
+      '<button class="btn gold" id="x-dl">⬇️ Descargar archivo</button></div>');
+  $("#x-dl").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Descargado ✓")};
+  var sh=$("#x-share"); if(sh) sh.onclick=function(){navigator.share({files:[file],title:data.title,text:"Tengo algo para ti 🎄 Ábrelo cada día de diciembre."}).catch(function(){})};
+}
+
+/* ---------- efectos ---------- */
+function confetti(){var cols=["#e9b949","#c8323c","#fff8ef","#2f6b4f"];for(var i=0;i<40;i++){var c=document.createElement("i");c.className="confetti";c.style.left=Math.random()*100+"vw";c.style.background=cols[i%4];c.style.animationDuration=(1.6+Math.random()*1.4)+"s";c.style.animationDelay=Math.random()*.3+"s";c.style.borderRadius=Math.random()>.5?"50%":"2px";document.body.appendChild(c);setTimeout(c.remove.bind(c),3500)}}
+(function snow(){var cv=$("#snow"),ctx=cv.getContext("2d"),fl=[],W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);for(var i=0;i<70;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,s:Math.random()*.6+.25,d:Math.random()*6});
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function loop(){ctx.clearRect(0,0,W,H);ctx.fillStyle="rgba(255,248,239,.7)";fl.forEach(function(f){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();if(!reduce){f.y+=f.s;f.x+=Math.sin((f.y+f.d*40)/40)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}}});if(!reduce)requestAnimationFrame(loop)})();
+})();
+
+/* ---------- arranque ---------- */
+if(IS_GIFT){ render(); }
+else loadServer().then(function(sd){
+  if(sd&&sd.doors){data=sd;render();return}
+  return dbGet("data").then(function(d){
+    var S=window.__SEED__;
+    if(d&&d.doors&&S&&(S.v||0)>(d.seedV||0)){ S.doors.forEach(function(sd,i){var x=d.doors[i];if(sd.img&&!x.img){x.img=sd.img;x.type=sd.type;if(!x.title)x.title=sd.title;if(!x.text)x.text=sd.text} if(sd.type==="coupon"){x.type="coupon";x.title=sd.title;x.terms=sd.terms;x.valid=sd.valid;x.text=sd.text}}); d.seedV=S.v; dbSet("data",d); }
+    data=d&&d.doors?d:(S?JSON.parse(JSON.stringify(S)):blankData());render();if(server&&d&&d.doors)pushServer()});
+});
+})();
+</script></body></html>
